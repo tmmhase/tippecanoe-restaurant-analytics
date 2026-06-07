@@ -1,0 +1,71 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: tippecanoe-db
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-tippecanoe}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-tippecanoe_secret}
+      POSTGRES_DB: ${POSTGRES_DB:-tippecanoe_analytics}
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./sql/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tippecanoe -d tippecanoe_analytics"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: tippecanoe-api
+    environment:
+      DATABASE_URL: postgresql://tippecanoe:tippecanoe_secret@db:5432/tippecanoe_analytics
+      CORS_ORIGINS: http://localhost:3000,http://frontend:3000
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./data:/app/data
+      - ./ml/models:/app/ml/models
+    command: >
+      sh -c "alembic upgrade head &&
+             uvicorn app.main:app --host 0.0.0.0 --port 8000"
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: tippecanoe-frontend
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+  etl:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: tippecanoe-etl
+    environment:
+      DATABASE_URL: postgresql://tippecanoe:tippecanoe_secret@db:5432/tippecanoe_analytics
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./data:/app/data
+      - ./ml:/app/ml
+      - ./etl:/app/etl
+    profiles:
+      - etl
+    command: python -m etl.pipeline --sample
+
+volumes:
+  postgres_data:
