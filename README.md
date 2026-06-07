@@ -256,11 +256,17 @@ Models evaluated on accuracy, precision, recall, F1, and ROC-AUC.
 
 ## Screenshots
 
-> Add screenshots to `docs/screenshots/` after running the application.
+Report charts and dashboard visuals:
 
-| Dashboard | Restaurants | Maps |
-|-----------|-------------|------|
-| KPI cards, pass rates, trends | Search, filter, inspection history | Hotspots, high-risk markers |
+| Dashboard KPIs | Pass Rate by City | Top Violations |
+|----------------|-------------------|----------------|
+| ![Trends](docs/reports/charts/inspection_trends.png) | ![City pass rates](docs/reports/charts/pass_rate_by_city.png) | ![Violations](docs/reports/charts/top_violations.png) |
+
+| Risk Distribution | Category Analysis |
+|-------------------|-------------------|
+| ![Risk](docs/reports/charts/risk_distribution.png) | ![Category](docs/reports/charts/pass_rate_by_category.png) |
+
+**Full business analysis report:** [docs/reports/business_analysis_report.md](docs/reports/business_analysis_report.md)
 
 ## Future Improvements
 

@@ -48,6 +48,7 @@ Thumbs.db
 
 # Docker
 *.log
+data/scrape_log.txt
 
 # Power BI
 powerbi/*.pbix
@@ -55,3 +56,4 @@ powerbi/*.pbix
 # Docs generated
 docs/screenshots/*.png
 !docs/screenshots/.gitkeep
+!docs/reports/charts/*.png

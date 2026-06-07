@@ -1,0 +1,381 @@
+{
+  "generated_at": "2026-06-07T10:03:35.058395+00:00",
+  "kpis": {
+    "open_restaurants": 1382.0,
+    "total_restaurants": 3595.0,
+    "total_inspections": 1859.0,
+    "overall_pass_rate": 45.72,
+    "critical_violations": 22.0,
+    "avg_risk_score": 97.29,
+    "high_risk_count": 55.0,
+    "repeat_offenders": 286
+  },
+  "charts": {
+    "pass_rate_by_city": "C:\\Users\\Tanis\\tippecanoe-restaurant-analytics\\docs\\reports\\charts\\pass_rate_by_city.png",
+    "top_violations": "C:\\Users\\Tanis\\tippecanoe-restaurant-analytics\\docs\\reports\\charts\\top_violations.png",
+    "risk_distribution": "C:\\Users\\Tanis\\tippecanoe-restaurant-analytics\\docs\\reports\\charts\\risk_distribution.png",
+    "inspection_trends": "C:\\Users\\Tanis\\tippecanoe-restaurant-analytics\\docs\\reports\\charts\\inspection_trends.png",
+    "pass_rate_by_category": "C:\\Users\\Tanis\\tippecanoe-restaurant-analytics\\docs\\reports\\charts\\pass_rate_by_category.png"
+  },
+  "pass_city": [
+    {
+      "city": "Lafayette",
+      "total_inspections": 1221,
+      "pass_rate_pct": 44.72
+    },
+    {
+      "city": "West Lafayette",
+      "total_inspections": 579,
+      "pass_rate_pct": 46.98
+    },
+    {
+      "city": "Battle Ground",
+      "total_inspections": 19,
+      "pass_rate_pct": 57.89
+    },
+    {
+      "city": "Dayton",
+      "total_inspections": 15,
+      "pass_rate_pct": 33.33
+    },
+    {
+      "city": "Romney",
+      "total_inspections": 6,
+      "pass_rate_pct": 50.0
+    },
+    {
+      "city": "West Point",
+      "total_inspections": 6,
+      "pass_rate_pct": 66.67
+    },
+    {
+      "city": "Clarks Hill",
+      "total_inspections": 5,
+      "pass_rate_pct": 60.0
+    }
+  ],
+  "top_violations": [
+    {
+      "violation_description": "Food not protected from contamination",
+      "violation_count": 1009
+    },
+    {
+      "violation_description": "Hand washing facilities inadequate",
+      "violation_count": 650
+    },
+    {
+      "violation_description": "Floors, walls, ceilings not clean",
+      "violation_count": 258
+    },
+    {
+      "violation_description": "Toxic substances improperly stored",
+      "violation_count": 156
+    },
+    {
+      "violation_description": "Equipment not maintained in good repair",
+      "violation_count": 93
+    },
+    {
+      "violation_description": "No certified food handler on duty",
+      "violation_count": 64
+    },
+    {
+      "violation_description": "Lighting inadequate in food prep area",
+      "violation_count": 35
+    },
+    {
+      "violation_description": "Improper food temperature control",
+      "violation_count": 22
+    },
+    {
+      "violation_description": "Evidence of pest infestation",
+      "violation_count": 12
+    },
+    {
+      "violation_description": "Sanitizer concentration inadequate",
+      "violation_count": 9
+    }
+  ],
+  "risk": [
+    {
+      "risk_level": "Medium Risk",
+      "restaurant_count": 373
+    },
+    {
+      "risk_level": "Low Risk",
+      "restaurant_count": 3167
+    },
+    {
+      "risk_level": "High Risk",
+      "restaurant_count": 55
+    }
+  ],
+  "trends": [
+    {
+      "inspection_month": "2025-04-01 00:00:00+00:00",
+      "total_inspections": "1",
+      "pass_rate_pct": "0.0"
+    },
+    {
+      "inspection_month": "2025-06-01 00:00:00+00:00",
+      "total_inspections": "1",
+      "pass_rate_pct": "0.0"
+    },
+    {
+      "inspection_month": "2025-07-01 00:00:00+00:00",
+      "total_inspections": "110",
+      "pass_rate_pct": "52.73"
+    },
+    {
+      "inspection_month": "2025-08-01 00:00:00+00:00",
+      "total_inspections": "152",
+      "pass_rate_pct": "41.45"
+    },
+    {
+      "inspection_month": "2025-09-01 00:00:00+00:00",
+      "total_inspections": "225",
+      "pass_rate_pct": "52.44"
+    },
+    {
+      "inspection_month": "2025-10-01 00:00:00+00:00",
+      "total_inspections": "229",
+      "pass_rate_pct": "48.91"
+    },
+    {
+      "inspection_month": "2025-11-01 00:00:00+00:00",
+      "total_inspections": "147",
+      "pass_rate_pct": "41.5"
+    },
+    {
+      "inspection_month": "2025-12-01 00:00:00+00:00",
+      "total_inspections": "118",
+      "pass_rate_pct": "34.75"
+    },
+    {
+      "inspection_month": "2026-01-01 00:00:00+00:00",
+      "total_inspections": "180",
+      "pass_rate_pct": "42.78"
+    },
+    {
+      "inspection_month": "2026-02-01 00:00:00+00:00",
+      "total_inspections": "183",
+      "pass_rate_pct": "42.08"
+    },
+    {
+      "inspection_month": "2026-03-01 00:00:00+00:00",
+      "total_inspections": "222",
+      "pass_rate_pct": "44.59"
+    },
+    {
+      "inspection_month": "2026-04-01 00:00:00+00:00",
+      "total_inspections": "157",
+      "pass_rate_pct": "50.32"
+    },
+    {
+      "inspection_month": "2026-05-01 00:00:00+00:00",
+      "total_inspections": "133",
+      "pass_rate_pct": "48.12"
+    },
+    {
+      "inspection_month": "2026-12-01 00:00:00+00:00",
+      "total_inspections": "1",
+      "pass_rate_pct": "100.0"
+    }
+  ],
+  "category": [
+    {
+      "category": "Food Service",
+      "total_inspections": 1249,
+      "pass_rate_pct": 40.11
+    },
+    {
+      "category": "Retail Food Market",
+      "total_inspections": 377,
+      "pass_rate_pct": 46.68
+    },
+    {
+      "category": "Mobile",
+      "total_inspections": 104,
+      "pass_rate_pct": 70.19
+    },
+    {
+      "category": "Temporary",
+      "total_inspections": 70,
+      "pass_rate_pct": 75.71
+    },
+    {
+      "category": "Farmers Market",
+      "total_inspections": 38,
+      "pass_rate_pct": 73.68
+    },
+    {
+      "category": "Commissary Kitchen",
+      "total_inspections": 13,
+      "pass_rate_pct": 92.31
+    },
+    {
+      "category": "Bed and Breakfast",
+      "total_inspections": 4,
+      "pass_rate_pct": 100.0
+    },
+    {
+      "category": "Micro Market",
+      "total_inspections": 3,
+      "pass_rate_pct": 100.0
+    }
+  ],
+  "hotspots": [
+    {
+      "zip_code": "47905.0",
+      "city": "Lafayette",
+      "restaurants": 992,
+      "violations": 817
+    },
+    {
+      "zip_code": "47906.0",
+      "city": "West Lafayette",
+      "restaurants": 919,
+      "violations": 701
+    },
+    {
+      "zip_code": "47909.0",
+      "city": "Lafayette",
+      "restaurants": 302,
+      "violations": 339
+    },
+    {
+      "zip_code": "47904.0",
+      "city": "Lafayette",
+      "restaurants": 331,
+      "violations": 264
+    },
+    {
+      "zip_code": "47901.0",
+      "city": "Lafayette",
+      "restaurants": 707,
+      "violations": 139
+    },
+    {
+      "zip_code": "47941.0",
+      "city": "Dayton",
+      "restaurants": 20,
+      "violations": 16
+    },
+    {
+      "zip_code": "47920.0",
+      "city": "Battle Ground",
+      "restaurants": 20,
+      "violations": 10
+    },
+    {
+      "zip_code": "47981.0",
+      "city": "Romney",
+      "restaurants": 17,
+      "violations": 9
+    },
+    {
+      "zip_code": "47950.0",
+      "city": "Clarks Hill",
+      "restaurants": 1,
+      "violations": 4
+    },
+    {
+      "zip_code": "47900.0",
+      "city": "West Lafayette",
+      "restaurants": 1,
+      "violations": 3
+    }
+  ],
+  "high_risk": [
+    {
+      "name": "The Taste",
+      "city": "West Lafayette",
+      "risk_score": 23.0,
+      "risk_level": "High Risk"
+    },
+    {
+      "name": "La Belle Didine Restro",
+      "city": "Lafayette",
+      "risk_score": 35.0,
+      "risk_level": "High Risk"
+    },
+    {
+      "name": "Hyderabad House",
+      "city": "West Lafayette",
+      "risk_score": 37.0,
+      "risk_level": "High Risk"
+    },
+    {
+      "name": "Plaza Mexicana",
+      "city": "Lafayette",
+      "risk_score": 37.0,
+      "risk_level": "High Risk"
+    },
+    {
+      "name": "Royal Gourmet Inc.",
+      "city": "Lafayette",
+      "risk_score": 37.0,
+      "risk_level": "High Risk"
+    },
+    {
+      "name": "Sushi Don",
+      "city": "Lafayette",
+      "risk_score": 37.0,
+      "risk_level": "High Risk"
+    },
+    {
+      "name": "Southside Diner",
+      "city": "Lafayette",
+      "risk_score": 43.0,
+      "risk_level": "High Risk"
+    },
+    {
+      "name": "Rice Cafe",
+      "city": "West Lafayette",
+      "risk_score": 50.0,
+      "risk_level": "High Risk"
+    },
+    {
+      "name": "Dos Amigos",
+      "city": "West Lafayette",
+      "risk_score": 51.0,
+      "risk_level": "High Risk"
+    },
+    {
+      "name": "El Meson Mexican Restaurant",
+      "city": "Lafayette",
+      "risk_score": 51.0,
+      "risk_level": "High Risk"
+    },
+    {
+      "name": "Mi Ranchito Supermarket, LLC",
+      "city": "Lafayette",
+      "risk_score": 51.0,
+      "risk_level": "High Risk"
+    },
+    {
+      "name": "Otterbein Foods LLC",
+      "city": "West Lafayette",
+      "risk_score": 51.0,
+      "risk_level": "High Risk"
+    },
+    {
+      "name": "Quick Pantry I  LLC",
+      "city": "Lafayette",
+      "risk_score": 51.0,
+      "risk_level": "High Risk"
+    },
+    {
+      "name": "Sushi Don (2)",
+      "city": "West Lafayette",
+      "risk_score": 51.0,
+      "risk_level": "High Risk"
+    },
+    {
+      "name": "Bibibop Asian Grill",
+      "city": "West Lafayette",
+      "risk_score": 52.0,
+      "risk_level": "High Risk"
+    }
+  ]
+}
