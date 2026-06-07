@@ -44,7 +44,6 @@ class DataCleaner:
         """Load the most recent raw data files."""
         restaurants_files = sorted(RAW_DATA_DIR.glob("restaurants_*.json"), reverse=True)
         inspections_files = sorted(RAW_DATA_DIR.glob("inspections_*.json"), reverse=True)
-        violations_files = sorted(RAW_DATA_DIR.glob("violations_*.json"), reverse=True)
 
         if not restaurants_files or not inspections_files:
             raise FileNotFoundError("No raw data files found. Run scrape.py first.")
@@ -52,8 +51,17 @@ class DataCleaner:
         restaurants = pd.read_json(restaurants_files[0])
         inspections = pd.read_json(inspections_files[0])
 
-        if violations_files:
-            violations = pd.read_json(violations_files[0])
+        if restaurants.empty:
+            raise ValueError(
+                "Restaurant scrape returned 0 records. "
+                "The county website HTML may have changed, or the scrape failed."
+            )
+
+        # Prefer violations file from the same scrape batch; otherwise derive from inspections.
+        batch_suffix = restaurants_files[0].stem.removeprefix("restaurants_")
+        matching_violations = RAW_DATA_DIR / f"violations_{batch_suffix}.json"
+        if matching_violations.exists():
+            violations = pd.read_json(matching_violations)
         else:
             violations = self._generate_violations_from_inspections(inspections)
 

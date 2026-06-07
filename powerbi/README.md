@@ -6,7 +6,7 @@ This folder contains the Power BI dashboard (`dashboard.pbix`) and supporting SQ
 
 1. Install [Power BI Desktop](https://powerbi.microsoft.com/desktop/)
 2. Open Power BI Desktop → **Get Data** → **PostgreSQL database**
-3. Connect to: `localhost:5432` / database: `tippecanoe_analytics`
+3. Connect to: `localhost:5433` / database: `tippecanoe_analytics`
 4. Use credentials from `.env.example`
 5. Import queries from `../sql/queries.sql`
 

@@ -87,15 +87,18 @@ tippecanoe-restaurant-analytics/
 ### Quick Start with Docker
 
 ```bash
-git clone https://github.com/yourusername/tippecanoe-restaurant-analytics.git
+git clone https://github.com/tmmhase/tippecanoe-restaurant-analytics.git
 cd tippecanoe-restaurant-analytics
 cp .env.example .env
 
 # Start all services
 docker compose up -d
 
-# Run ETL pipeline with sample data
+# Run ETL pipeline with sample data (fast demo, no internet required)
 docker compose --profile etl run etl
+
+# Or run a live scrape from Tippecanoe County (requires internet)
+docker compose --profile etl run etl python -m etl.pipeline --limit 20
 
 # Access the application
 # API:      http://localhost:8000/docs
@@ -106,7 +109,7 @@ docker compose --profile etl run etl
 
 ```bash
 # 1. Clone and configure
-git clone https://github.com/yourusername/tippecanoe-restaurant-analytics.git
+git clone https://github.com/tmmhase/tippecanoe-restaurant-analytics.git
 cd tippecanoe-restaurant-analytics
 cp .env.example .env
 
@@ -121,7 +124,10 @@ uvicorn app.main:app --reload
 # 3. ETL Pipeline (in a new terminal)
 cd ..
 pip install -r backend/requirements.txt
-python -m etl.pipeline --sample
+python -m etl.pipeline --sample   # demo data (default for quick start)
+python -m etl.pipeline --limit 20 # live scrape: 20 restaurants (~1 min)
+python -m etl.pipeline --limit 100 # live scrape: 100 restaurants (~5 min)
+python -m etl.pipeline            # live scrape: full county (~3,600 restaurants, 30–60 min)
 
 # 4. Frontend (in a new terminal)
 cd frontend
@@ -134,6 +140,79 @@ npm run dev
 ```bash
 pip install -r backend/requirements-dev.txt
 pytest tests/ -v --cov=backend/app --cov=etl --cov=ml --cov-report=term-missing
+```
+
+## Data Ingestion
+
+The platform supports **two data modes**. Anyone who clones the repo can run a **live scrape** — no API keys or credentials are required. Data comes from the public [Tippecanoe County Health Department](https://www3.tippecanoe.in.gov/HealthFood/RestaurantSearch.aspx) website.
+
+| Mode | Command | Records | Time | Use case |
+|------|---------|---------|------|----------|
+| **Sample** | `python -m etl.pipeline --sample` | 100 fake restaurants | ~5 sec | Offline demo, CI, quick UI testing |
+| **Live (limited)** | `python -m etl.pipeline --limit 20` | N real restaurants | ~1 min | Development, portfolio demos |
+| **Live (partial)** | `python -m etl.pipeline --limit 100` | 100 real restaurants | ~5 min | Meaningful analytics sample |
+| **Live (full)** | `python -m etl.pipeline` | ~3,600 real restaurants | 30–60 min | Production-style dataset |
+
+### Live scrape requirements
+
+- Internet access (scraper reaches `www3.tippecanoe.in.gov`)
+- PostgreSQL running (`docker compose up -d db` or full stack)
+- Python dependencies installed (`pip install -r backend/requirements.txt`)
+
+No API keys, login, or special permissions are needed — the source is a public government portal.
+
+### Live scrape workflow
+
+```bash
+# 1. Start database (and optionally API + dashboard)
+docker compose up -d
+
+# 2. Run live ETL (scrape → clean → load → analytics → ML)
+python -m etl.pipeline --limit 20
+
+# 3. Refresh dashboard at http://localhost:3000
+```
+
+**Docker:**
+
+```bash
+docker compose --profile etl run etl python -m etl.pipeline --limit 20
+docker compose --profile etl run etl python -m etl.pipeline          # full county
+```
+
+**Scrape only** (writes JSON to `data/raw/`):
+
+```bash
+python -m etl.scrape --limit 20
+python -m etl.scrape                  # all restaurants (paginated)
+python -m etl.scrape --sample         # generate fake data instead
+```
+
+### What gets scraped
+
+| Data | Source |
+|------|--------|
+| Restaurants | Name, address, city, zip, category, status |
+| Inspections | Date, type, pass/fail, violation counts |
+| Violations | Derived from inspection counts (or scraped detail pages) |
+
+Raw files → `data/raw/` · Processed CSVs → `data/processed/` · Database → PostgreSQL
+
+### Database port note
+
+If you have a local PostgreSQL install on port **5432**, this project uses **5433** in Docker to avoid conflicts. See `.env.example`.
+
+### Reset database before a fresh load
+
+```bash
+python -c "
+from sqlalchemy import create_engine, text
+from etl.config import DATABASE_URL
+engine = create_engine(DATABASE_URL)
+with engine.begin() as c:
+    c.execute(text('TRUNCATE TABLE violations, predictions, risk_scores, analytics_snapshots, inspections, restaurants RESTART IDENTITY CASCADE'))
+print('Database cleared')
+"
 ```
 
 ## API Endpoints
@@ -185,7 +264,7 @@ Models evaluated on accuracy, precision, recall, F1, and ROC-AUC.
 
 ## Future Improvements
 
-- [ ] Real-time data sync with Tippecanoe County API (if available)
+- [x] Live web scrape from Tippecanoe County public portal
 - [ ] Email alerts for high-risk restaurant changes
 - [ ] Natural language query interface for inspection data
 - [ ] Time-series forecasting for violation trends

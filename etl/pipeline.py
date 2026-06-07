@@ -13,6 +13,7 @@ import json
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import Optional
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "backend"))
 
@@ -67,6 +68,7 @@ def run_pipeline(
     use_sample: bool = False,
     skip_scrape: bool = False,
     skip_load: bool = False,
+    scrape_limit: Optional[int] = None,
 ) -> dict:
     """Execute the full ETL pipeline."""
     start = datetime.now(timezone.utc)
@@ -81,9 +83,9 @@ def run_pipeline(
             else:
                 scraper = TippecanoeScraper()
                 try:
-                    summary["steps"]["scrape"] = scraper.run_full_scrape()
-                except Exception:
-                    logger.warning("Live scrape failed, using sample data")
+                    summary["steps"]["scrape"] = scraper.run_full_scrape(sample_limit=scrape_limit)
+                except Exception as exc:
+                    logger.warning("Live scrape failed (%s), using sample data", exc)
                     summary["steps"]["scrape"] = generate_sample_data()
         except Exception as exc:
             logger.error("Scrape failed: %s", exc)
@@ -127,6 +129,7 @@ def run_pipeline(
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Run Tippecanoe ETL pipeline")
     parser.add_argument("--sample", action="store_true", help="Use sample data")
+    parser.add_argument("--limit", type=int, default=None, help="Limit live scrape to N restaurants")
     parser.add_argument("--skip-scrape", action="store_true", help="Skip scraping step")
     parser.add_argument("--skip-load", action="store_true", help="Skip database load")
     args = parser.parse_args()
@@ -135,5 +138,6 @@ if __name__ == "__main__":
         use_sample=args.sample,
         skip_scrape=args.skip_scrape,
         skip_load=args.skip_load,
+        scrape_limit=args.limit,
     )
     print(json.dumps(result, indent=2, default=str))
