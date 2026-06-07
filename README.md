@@ -215,4 +215,4 @@ MIT License — Built for educational and portfolio purposes.
 
 ## Author
 
-Built as a portfolio project demonstrating end-to-end data engineering and analytics capabilities.
+Tanish Mhase
